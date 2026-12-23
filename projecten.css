@@ -30,6 +30,17 @@
     font-size: 1.5rem;
 }
 
+.content-status {
+    font-family: var(--regular);
+    color: var(--light-text-accent);
+    text-align: center;
+    padding: 20px;
+}
+
+.content-status.error {
+    color: #8a1f11;
+}
+
 .kaart-titel {
     z-index: 2;
     display: flex;

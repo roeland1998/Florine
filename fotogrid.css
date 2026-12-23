@@ -33,6 +33,38 @@
     z-index: 2;
 }
 
+.twee .foto {
+    flex: 1;
+    min-width: 0;
+}
+
+.project-galerijblok {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 24px;
+}
+
+.project-galerijtekst {
+    width: min(550px, 100%);
+    text-align: center;
+}
+
+.project-galerijtekst h2 {
+    margin-bottom: 12px;
+}
+
+.content-status {
+    font-family: var(--regular);
+    color: var(--light-text-accent);
+    text-align: center;
+    padding: 20px;
+}
+
+.content-status.error {
+    color: #8a1f11;
+}
+
 .header-titel {
     width: 100%;
     display: flex;
@@ -86,10 +118,16 @@ p {
     }
 
     .twee {
-        flex-direction: column;
-        gap: 24px;
+        flex-direction: row;
+        gap: 12px;
         width: 100%;
-        align-items: center;
+        align-items: stretch;
+    }
+
+    .twee .foto {
+        width: 50%;
+        max-width: none;
+        flex: 1 1 0;
     }
 
     .project-titels {
@@ -102,6 +140,11 @@ p {
 
     .project-titels.links {
         text-align: center;
+    }
+
+    .project-galerijblok {
+        width: 100%;
+        gap: 16px;
     }
 
     h1 {

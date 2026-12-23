@@ -1,0 +1,110 @@
+# yaml-language-server: $schema=https://unpkg.com/@sveltia/cms/schema/sveltia-cms.json
+
+backend:
+  name: github
+  repo: roeland1998/Florine
+  branch: main
+
+media_folder: /Flow
+public_folder: /Florine/Flow
+
+singletons:
+  - name: home
+    label: Homepage
+    file: content/home.json
+    fields:
+      - name: gallery
+        label: Fotogalerij
+        widget: list
+        summary: Fotogroep
+        thumbnail: photos
+        fields:
+          - name: photos
+            label: Foto’s (selecteer 1 of 2 tegelijk)
+            widget: image
+            multiple: true
+            min: 1
+            max: 2
+            required: true
+
+  - name: projects
+    label: Projecten
+    file: content/projects.json
+    fields:
+      - name: projects
+        label: Projectkaarten en detailpagina’s
+        label_singular: Project
+        widget: list
+        summary: "{{fields.title}}"
+        thumbnail: cover
+        fields:
+          - name: id
+            label: Project-id
+            widget: uuid
+          - name: title
+            label: Titel
+            widget: string
+            required: true
+          - name: description
+            label: Paragraaf
+            widget: text
+            required: true
+          - name: cover
+            label: Foto op de projectkaart
+            widget: image
+            required: true
+          - name: sections
+            label: Inhoud projectpagina (volgorde aanpassen)
+            label_singular: Onderdeel
+            widget: list
+            summary: "{{fields.heading}}"
+            thumbnail: photos
+            fields:
+              - name: heading
+                label: Tussenkop (optioneel)
+                widget: string
+                required: false
+              - name: paragraph
+                label: Paragraaf (optioneel)
+                widget: text
+                required: false
+              - name: photos
+                label: Foto’s (selecteer 1 of 2 tegelijk)
+                widget: image
+                multiple: true
+                min: 1
+                max: 2
+                required: true
+
+  - name: contact
+    label: Contact
+    file: content/contact.json
+    fields:
+      - name: title
+        label: Titel
+        widget: string
+        required: true
+      - name: introduction
+        label: Introductietekst
+        widget: text
+        required: true
+      - name: quote
+        label: Citaat
+        widget: text
+        required: true
+      - name: quote_author
+        label: Naam onder citaat
+        widget: string
+        required: true
+      - name: contact_heading
+        label: Kop boven contactknop
+        widget: string
+        required: true
+      - name: email_label
+        label: Tekst op contactknop
+        widget: string
+        required: true
+      - name: email
+        label: E-mailadres
+        widget: string
+        required: false
