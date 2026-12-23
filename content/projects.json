@@ -37,7 +37,11 @@
     "description": "‘Tineke’ is a project by photographer Florine Helmus in which she has captured the life of her grandmother, Tineke—a style icon and a very dear person in Florine’s life.",
     "cover": "Flow/🧡 (1).jpg",
     "gallery": [
-      { "photos": ["Flow/🧡 (1).jpg"] },
+      {
+        "photos": [
+          "Flow/🧡 (1).jpg"
+        ]
+      },
       {
         "photos": [
           "Flow/🧡 (2).jpg",
@@ -45,7 +49,9 @@
         ]
       },
       {
-        "photos": ["Flow/SnapInsta.to_628421752_18360045526160196_7837773054160315699_n.jpg"]
+        "photos": [
+          "Flow/SnapInsta.to_628421752_18360045526160196_7837773054160315699_n.jpg"
+        ]
       },
       {
         "photos": [
@@ -53,52 +59,35 @@
           "Flow/SnapInsta.to_619602140_18198482230331822_1324294847353130996_n.jpg"
         ]
       },
-      { "photos": ["Flow/1.jpg"] },
-      { "photos": ["Flow/2.jpg"] },
-      { "photos": ["Flow/3.jpg"] },
+      {
+        "photos": [
+          "Flow/1.jpg"
+        ]
+      },
+      {
+        "photos": [
+          "Flow/2.jpg"
+        ]
+      },
+      {
+        "photos": [
+          "Flow/3.jpg"
+        ]
+      },
       {
         "photos": [
           "Flow/SnapInsta.to_628421752_18360045526160196_7837773054160315699_n.jpg",
           "Flow/SnapInsta.to_617684740_18103054192770979_8416377032241789565_n.jpg"
         ]
       },
-      { "photos": ["Flow/4.jpg"] },
-      { "photos": ["Flow/🧡 (1).jpg"] }
-    ]
-  },
-  {
-    "id": "2cf4d2dc-9670-4006-9b07-8cc293b80f21",
-    "slug": "test-project",
-    "title": "Test project",
-    "description": "Bla bla bla chocoladevla, Bla bla bla chocoladevla, Bla bla bla chocoladevla, Bla bla bla chocoladevla, Bla bla bla chocoladevla, Bla bla bla chocoladevla, Bla bla bla chocoladevla, Bla bla bla chocoladevla, Bla bla bla chocoladevla, Bla bla bla chocoladevla, Bla bla bla chocoladevla, Bla bla bla chocoladevla, Bla bla bla chocoladevla, Bla bla bla chocoladevla, Bla bla bla chocoladevla",
-    "cover": "/Florine/Flow/“Work and play” editorial byPhotography- @florinehelmus Hair Artist- @foos1eProduction- @loisdem.jpg",
-    "gallery": [
       {
         "photos": [
-          "/Florine/Flow/“Work and play” editorial byPhotography- @florinehelmus Hair Artist- @foos1eProduction- @loisdem (1).jpg",
-          "/Florine/Flow/“Work and play” editorial byPhotography- @florinehelmus Hair Artist- @foos1eProduction- @loisdem.jpg"
+          "Flow/4.jpg"
         ]
       },
       {
         "photos": [
-          "/Florine/Flow/“Work and play” editorial byPhotography- @florinehelmus Hair Artist- @foos1eProduction- @loisdem.jpg"
-        ]
-      },
-      {
-        "photos": [
-          "/Florine/Flow/“Work and play” editorial byPhotography- @florinehelmus Hair Artist- @foos1eProduction- @loisdem (2).jpg",
-          "/Florine/Flow/“Work and play” editorial byPhotography- @florinehelmus Hair Artist- @foos1eProduction- @loisdem (1).jpg"
-        ]
-      },
-      {
-        "photos": [
-          "/Florine/Flow/“Work and play” editorial byPhotography- @florinehelmus Hair Artist- @foos1eProduction- @loisdem.jpg"
-        ]
-      },
-      {
-        "photos": [
-          "/Florine/Flow/“Work and play” editorial byPhotography- @florinehelmus Hair Artist- @foos1eProduction- @loisdem (2).jpg",
-          "/Florine/Flow/“Work and play” editorial byPhotography- @florinehelmus Hair Artist- @foos1eProduction- @loisdem.jpg"
+          "Flow/🧡 (1).jpg"
         ]
       }
     ]
