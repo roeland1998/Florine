@@ -27,55 +27,6 @@ singletons:
             max: 2
             required: true
 
-  - name: projects
-    label: Projecten
-    file: content/projects.json
-    fields:
-      - name: projects
-        label: Projectkaarten en detailpagina’s
-        label_singular: Project
-        widget: list
-        summary: "{{fields.title}}"
-        thumbnail: cover
-        fields:
-          - name: id
-            label: Project-id
-            widget: uuid
-          - name: title
-            label: Titel
-            widget: string
-            required: true
-          - name: description
-            label: Paragraaf
-            widget: text
-            required: true
-          - name: cover
-            label: Foto op de projectkaart
-            widget: image
-            required: true
-          - name: sections
-            label: Inhoud projectpagina (volgorde aanpassen)
-            label_singular: Onderdeel
-            widget: list
-            summary: "{{fields.heading}}"
-            thumbnail: photos
-            fields:
-              - name: heading
-                label: Tussenkop (optioneel)
-                widget: string
-                required: false
-              - name: paragraph
-                label: Paragraaf (optioneel)
-                widget: text
-                required: false
-              - name: photos
-                label: Foto’s (selecteer 1 of 2 tegelijk)
-                widget: image
-                multiple: true
-                min: 1
-                max: 2
-                required: true
-
   - name: contact
     label: Contact
     file: content/contact.json
@@ -108,3 +59,47 @@ singletons:
         label: E-mailadres
         widget: string
         required: false
+
+collections:
+  - name: projects
+    label: Projecten
+    label_singular: Project
+    file: content/projects.json
+    identifier_field: title
+    summary: "{{title}}"
+    thumbnail: cover
+    fields:
+      - name: slug
+        label: URL-slug
+        widget: string
+        required: true
+        unique: true
+        pattern:
+          - "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+          - Gebruik kleine letters, cijfers en koppeltekens, bijvoorbeeld misschien-bij-jou-thuis.
+        hint: Deze waarde komt achter ?project= in de project-URL.
+      - name: title
+        label: Titel
+        widget: string
+        required: true
+      - name: description
+        label: Paragraaf op de projectkaart
+        widget: text
+        required: true
+      - name: cover
+        label: Foto op de projectkaart
+        widget: image
+        required: true
+      - name: gallery
+        label: Fotogalerij (volgorde aanpassen)
+        label_singular: Fotogroep
+        widget: list
+        summary: Fotogroep
+        fields:
+          - name: photos
+            label: Foto’s (selecteer 1 of 2 tegelijk)
+            widget: image
+            multiple: true
+            min: 1
+            max: 2
+            required: true

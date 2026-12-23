@@ -14,6 +14,14 @@ export function showError(container, error) {
     container.prepend(message);
 }
 
+export function getImageUrl(path) {
+    const repositoryPath = "/Florine/";
+    if (path.startsWith(repositoryPath) && !window.location.pathname.startsWith(repositoryPath)) {
+        return path.slice(repositoryPath.length);
+    }
+    return path;
+}
+
 export function createPhotoGroup(paths, alt) {
     if (!Array.isArray(paths) || paths.length < 1 || paths.length > 2 || paths.some((path) => typeof path !== "string" || !path)) {
         throw new Error("Een fotogroep moet één of twee geldige foto’s bevatten.");
@@ -30,7 +38,7 @@ export function createPhotoGroup(paths, alt) {
 
         const image = document.createElement("img");
         image.className = "crop-foto";
-        image.src = path;
+        image.src = getImageUrl(path);
         image.alt = paths.length === 2 ? `${alt}, foto ${index + 1} van 2` : alt;
         image.loading = "lazy";
         frame.append(image);
