@@ -1,0 +1,115 @@
+.projectkaarten-alle {
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    margin-top: -220px;
+    width: 100%;
+    gap: 70px;
+    margin-bottom: 100px;
+}
+
+.projectkaart {
+    z-index: 2;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    background-color: var(--accent);
+    width: 70%;
+    height: 500px;
+    gap: 50px;
+    padding: 28px;
+}
+
+.projectkaart h2 {
+    font-size: 3.5rem;
+    margin-bottom: 10px;
+}
+
+.projectkaart p {
+    font-size: 1.5rem;
+}
+
+.kaart-titel {
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    min-width: 0;
+    gap: 25px;
+}
+
+.kaart-foto {
+    overflow: hidden;
+    min-width: 0;
+}
+
+.kaart-foto img {
+    z-index: 2;
+    height: 100%;
+    width: 100%;
+    object-fit: cover;
+    object-position: center;
+    z-index: 2;
+    overflow: hidden;
+}
+
+/* toevoegingen voor mobiel */
+
+@media (max-width: 950px) {
+    .projectkaarten-alle {
+        margin-top: 12px;
+        gap: 36px;
+        margin-bottom: 56px;
+        padding-inline: 16px;
+    }
+
+    .projectkaart {
+        display: flex;
+        flex-direction: column;
+        background-color: var(--accent);
+        width: 100%;
+        max-width: 440px;
+        height: auto;
+        min-height: 0;
+        padding: 16px;
+        gap: 20px;
+    }
+
+    .projectkaart .kaart-foto {
+        order: -1;
+        width: 100%;
+        aspect-ratio: 4 / 5;
+        height: auto;
+        flex-shrink: 0;
+    }
+
+    .projectkaart .kaart-foto img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+
+    .projectkaart .kaart-titel {
+        width: 100%;
+        background-color: var(--accent);
+        padding: 8px 4px 12px;
+        gap: 16px;
+    }
+
+    .projectkaart h2 {
+        font-size: 2rem;
+        line-height: 1.05;
+    }
+
+    .projectkaart p {
+        font-size: 1.05rem;
+        line-height: 1.45;
+    }
+
+    .kaart-titel .button-brown {
+        width: 100%;
+        max-width: 180px;
+    }
+}
