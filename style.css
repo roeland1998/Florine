@@ -149,8 +149,15 @@ main {
     width: 225px;
 }
 
-.button-brown:hover {
+.button-brown.contact:hover {
     background-color: var(--accent);
+    color: var(--dark-text);
+    line-height: 0;
+    text-transform: lowercase;
+}
+
+.button-brown:hover {
+    background-color: var(--background-color);
     color: var(--dark-text);
     line-height: 0;
     text-transform: lowercase;
