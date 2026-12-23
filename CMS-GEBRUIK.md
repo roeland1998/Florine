@@ -10,8 +10,8 @@ Voor toegang door meerdere redacteuren zonder eigen GitHub-token is aanvullende 
 
 ## Inhoud aanpassen
 
-- **Homepage**: voeg in de fotogalerij een fotogroep toe. Selecteer één of twee foto’s tegelijk. Een groep met twee foto’s blijft samen en wordt naast elkaar getoond. Sleep groepen om de volgorde te wijzigen.
-- **Projecten**: open Projecten om een bestaand project te kiezen en aan te passen, of maak daar een nieuw project aan om met een leeg formulier te beginnen. Vul titel, kaartparagraaf, unieke URL-slug en omslagfoto in. Voeg daarna fotogroepen toe aan de detailpagina. Elke groep bevat één of twee tegelijk geselecteerde foto’s; sleep de groepen om de volgorde te wijzigen. Er zijn geen tussenkoppen of tekstonderdelen tussen de foto’s.
+- **Homepage**: fotogroepen staan compact en ingeklapt met miniaturen. Open een groep om foto’s te wijzigen; de plusknop opent de Sveltia-mediabibliotheek. Bij een nieuwe groep kun je één of twee foto’s tegelijk selecteren. Een tweetal blijft samen en wordt naast elkaar getoond. Sleep groepen om de volgorde te wijzigen.
+- **Projecten**: open Projecten om een bestaand project te kiezen en aan te passen, of maak daar een nieuw project aan om met een leeg formulier te beginnen. Vul titel, kaartparagraaf, unieke URL-slug en omslagfoto in. Voeg daarna fotogroepen toe aan de detailpagina. Elke groep bevat één of twee tegelijk geselecteerde foto’s; de groepen zijn inklapbaar, tonen miniaturen en kunnen worden versleept om de volgorde te wijzigen. Er zijn geen tussenkoppen of tekstonderdelen tussen de foto’s.
 - **Contact**: pas de huidige tekst en het citaat aan. Vul ook het e-mailadres in om de knop “Send an email” te laten werken.
 
 Foto’s die via het CMS worden toegevoegd, worden opgeslagen in de map `Flow/`.
