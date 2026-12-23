@@ -1,0 +1,21 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "buildCommand": "python3 scripts/generate_sitemap.py",
+  "outputDirectory": ".",
+  "cleanUrls": true,
+  "trailingSlash": false,
+  "redirects": [
+    {
+      "source": "/project-format2",
+      "destination": "/projecten/tineke",
+      "permanent": true
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/projecten/:slug([a-z0-9-]+)",
+      "destination": "/project-format.html?project=:slug"
+    }
+  ]
+}

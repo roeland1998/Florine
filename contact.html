@@ -6,6 +6,11 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Projecttitel</title>
     <meta name="description" content="meta-description">
+    <script>
+        const siteBase = document.createElement("base");
+        siteBase.href = window.location.hostname.endsWith("github.io") ? "/Florine/" : "/";
+        document.head.append(siteBase);
+    </script>
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="fotogrid.css">
     <link rel="icon" href="favicon.ico" type="image/x-icon">
@@ -16,7 +21,7 @@
 <body>
     <header class="site-header">
         <nav class="desktop-nav" aria-label="Hoofdnavigatie">
-            <a class="blok-speciaal photographer" href="index.html">home</a>
+            <a class="blok-speciaal photographer" href="./">home</a>
             <a class="blok-speciaal button-pink contact-btn" href="contact.html">contact</a>
             <a class="blok-speciaal projects" href="projecten.html">projects</a>
         </nav>
@@ -29,7 +34,7 @@
             </label>
 
             <div class="mobile-drawer" role="navigation" aria-label="Mobiel menu">
-                <a class="blok-speciaal" href="index.html">home</a>
+                <a class="blok-speciaal" href="./">home</a>
                 <a class="blok-speciaal" href="projecten.html">projects</a>
                 <a class="blok-speciaal button-pink" href="contact.html">contact</a>
             </div>

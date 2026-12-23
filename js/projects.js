@@ -1,12 +1,9 @@
-import { getImageUrl, loadContent, showError } from "./content.js";
+import { getImageUrl, loadContent, normalizeProjects, showError } from "./content.js";
 
 const projectList = document.querySelector("#project-list");
 
 try {
-    const projects = await loadContent("../content/projects.json");
-    if (!Array.isArray(projects)) {
-        throw new Error("De projectenlijst is ongeldig.");
-    }
+    const projects = normalizeProjects(await loadContent("../content/projects.json"));
 
     const slugs = new Set();
     const cards = projects.map((project) => {
@@ -35,9 +32,9 @@ try {
         const detailLink = document.createElement("a");
         detailLink.className = "blok-speciaal button-brown";
         detailLink.textContent = "See More";
-        const detailUrl = new URL("../project-format.html", import.meta.url);
-        detailUrl.searchParams.set("project", project.slug);
-        detailLink.href = detailUrl.href;
+        detailLink.href = window.location.hostname.endsWith("github.io")
+            ? `/Florine/project-format.html?project=${encodeURIComponent(project.slug)}`
+            : `/projecten/${encodeURIComponent(project.slug)}`;
         text.append(textContent, detailLink);
 
         const cover = document.createElement("div");

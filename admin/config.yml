@@ -77,7 +77,7 @@ collections:
         pattern:
           - "^[a-z0-9]+(?:-[a-z0-9]+)*$"
           - Gebruik kleine letters, cijfers en koppeltekens, bijvoorbeeld misschien-bij-jou-thuis.
-        hint: Deze waarde komt achter ?project= in de project-URL.
+        hint: Deze waarde wordt het laatste deel van /projecten/{slug}.
       - name: title
         label: Titel
         widget: string

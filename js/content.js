@@ -1,9 +1,40 @@
 export async function loadContent(path) {
-    const response = await fetch(new URL(path, import.meta.url), { cache: "no-store" });
+    const url = new URL(path, import.meta.url);
+    url.searchParams.set("v", Date.now().toString());
+    const response = await fetch(url, { cache: "no-store" });
     if (!response.ok) {
         throw new Error(`Content ophalen mislukt (${response.status}): ${path}`);
     }
     return response.json();
+}
+
+function slugify(value) {
+    return value
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .toLowerCase()
+        .replace(/[^a-z0-9]+/g, "-")
+        .replace(/^-|-$/g, "");
+}
+
+export function normalizeProjects(content) {
+    const entries = Array.isArray(content) ? content : content?.projects;
+    if (!Array.isArray(entries)) {
+        throw new Error("De projectenlijst is ongeldig.");
+    }
+
+    return entries.map((project) => {
+        if (!project || typeof project.title !== "string") {
+            throw new Error("Een project mist een geldige titel.");
+        }
+
+        const gallery = project.gallery ?? project.sections?.map(({ photos }) => ({ photos }));
+        return {
+            ...project,
+            slug: project.slug || slugify(project.title),
+            gallery
+        };
+    });
 }
 
 export function showError(container, error) {
@@ -16,10 +47,8 @@ export function showError(container, error) {
 
 export function getImageUrl(path) {
     const repositoryPath = "/Florine/";
-    if (path.startsWith(repositoryPath) && !window.location.pathname.startsWith(repositoryPath)) {
-        return path.slice(repositoryPath.length);
-    }
-    return path;
+    const sitePath = window.location.hostname.endsWith("github.io") ? repositoryPath : "/";
+    return `${sitePath}${path.replace(/^\/?Florine\/|^\//, "")}`;
 }
 
 export function createPhotoGroup(paths, alt) {

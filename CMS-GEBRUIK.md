@@ -1,6 +1,6 @@
 # Sveltia CMS gebruiken
 
-De CMS-inlog staat op `https://roeland1998.github.io/Florine/admin/`.
+De huidige CMS-inlog staat op `https://roeland1998.github.io/Florine/admin/`. Na de migratie naar Vercel is het CMS bereikbaar op `/admin/` van het Vercel-domein.
 
 ## Inloggen
 
@@ -16,8 +16,12 @@ Voor toegang door meerdere redacteuren zonder eigen GitHub-token is aanvullende 
 
 Foto’s die via het CMS worden toegevoegd, worden opgeslagen in de map `Flow/`.
 
-## Projectpagina’s en beperking
+## Projectpagina’s en URL’s
 
-GitHub Pages serveert statische bestanden en maakt zelf geen nieuw HTML-bestand aan wanneer een project wordt toegevoegd. Elk project gebruikt daarom dezelfde pagina-template, met de gekozen slug in de URL, bijvoorbeeld `project-format.html?project=misschien-bij-jou-thuis`. Het CMS toont projecten afzonderlijk zodat je er één kunt kiezen of een nieuw, leeg project kunt aanmaken. Er wordt geen apart `project-format-*.html`-bestand gegenereerd; het toevoegen en tonen vereist geen buildstap.
+De website gebruikt op Vercel nette URL’s zonder `.html`. Een project staat op `/projecten/{slug}`, bijvoorbeeld `/projecten/misschien-bij-jou-thuis`. Vercel leidt die URL intern naar de gedeelde projecttemplate. Een nieuw project hoeft dus geen eigen HTML-bestand te krijgen; de slug wordt door het CMS opgeslagen en door de site gebruikt.
+
+De URL-rewrites en sitemap worden door `vercel.json` en `scripts/generate_sitemap.py` ingesteld. Vercel bouwt de sitemap opnieuw op bij iedere deployment. Zet in de Vercel-projectinstellingen **Enable access to System Environment Variables** aan, zodat de sitemap het productiehostdomein gebruikt. De preview-deployments krijgen een `robots.txt` die indexering blokkeert.
+
+GitHub Pages ondersteunt deze Vercel-rewrites niet. De nette project-URL’s werken daarom pas wanneer de site via Vercel wordt gepubliceerd.
 
 De GitHub-repository is openbaar. De website en foto’s blijven dus publiek toegankelijk; toegang tot het CMS om wijzigingen op te slaan vereist daarnaast GitHub-schrijfrechten.

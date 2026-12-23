@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /admin/
+Disallow: /Florine/admin/
+
+Sitemap: https://roeland1998.github.io/Florine/sitemap.xml

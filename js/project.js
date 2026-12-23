@@ -1,26 +1,17 @@
-import { createPhotoGroup, loadContent, showError } from "./content.js";
+import { createPhotoGroup, loadContent, normalizeProjects, showError } from "./content.js";
 
 const header = document.querySelector("#project-header");
 const gallery = document.querySelector("#project-gallery");
 
-function slugify(value) {
-    return value
-        .normalize("NFD")
-        .replace(/[\u0300-\u036f]/g, "")
-        .toLowerCase()
-        .replace(/[^a-z0-9]+/g, "-")
-        .replace(/^-|-$/g, "");
-}
-
 try {
-    const projects = await loadContent("../content/projects.json");
-    if (!Array.isArray(projects) || projects.length === 0) {
+    const projects = normalizeProjects(await loadContent("../content/projects.json"));
+    if (projects.length === 0) {
         throw new Error("Er zijn nog geen projecten gepubliceerd.");
     }
 
     const requestedProject = new URLSearchParams(window.location.search).get("project");
     const project = requestedProject
-        ? projects.find((item) => item.slug === requestedProject || item.id === requestedProject || slugify(item.title) === requestedProject)
+        ? projects.find((item) => item.slug === requestedProject || item.id === requestedProject)
         : projects[0];
     if (!project) {
         throw new Error("Dit project bestaat niet (meer).");
